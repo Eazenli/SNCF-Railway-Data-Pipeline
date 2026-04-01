@@ -1,0 +1,504 @@
+{
+    "frequentation-gares":{
+        "nom_gare":{
+            "type":"string",
+            "title":"Nom de la gare",
+            "description":"",
+            "nullable":"False"
+        },
+        "code_uic_complet":{
+            "type":"string",
+            "title":"Code UIC",
+            "description":"",
+            "nullable":"False"
+        },
+        "code_postal":{
+            "type":"string",
+            "title":"Code postal",
+            "description":"",
+            "nullable":"False"
+        },
+        "direction_regionale_gares":{
+            "type":"string",
+            "title":"Direction Régionale Gares",
+            "description":"",
+            "nullable":"True"
+        },
+        "segmentation_drg":{
+            "type":"string",
+            "title":"Segmentation DRG",
+            "description":"",
+            "nullable":"True"
+        },
+        "segmentation_marketing":{
+            "type":"string",
+            "title":"Segmentation Marketing",
+            "description":"",
+            "nullable":"True"
+        },
+        "non_voyageurs":{
+            "type":"number",
+            "title":"% Non Voyageurs",
+            "description":"",
+            "nullable":"False"
+        },
+        "total_voyageurs_2024":{
+            "type":"integer",
+            "title":"Total Voyageurs 2024",
+            "description":"",
+            "nullable":"False"
+        },
+        "total_voyageurs_non_voyageurs_2024":{
+            "type":"integer",
+            "title":"Total Voyageurs + Non voyageurs 2024",
+            "description":"",
+            "nullable":"False"
+        },
+        "total_voyageurs_2023":{
+            "type":"integer",
+            "title":"Total Voyageurs 2023",
+            "description":"",
+            "nullable":"False"
+        },
+        "total_voyageurs_non_voyageurs_2023":{
+            "type":"integer",
+            "title":"Total Voyageurs + Non voyageurs 2023",
+            "description":"",
+            "nullable":"False"
+        },
+        "total_voyageurs_2022":{
+            "type":"integer",
+            "title":"Total Voyageurs 2022",
+            "description":"",
+            "nullable":"False"
+        },
+        "total_voyageurs_non_voyageurs_2022":{
+            "type":"integer",
+            "title":"Total Voyageurs + Non voyageurs 2022",
+            "description":"",
+            "nullable":"False"
+        },
+        "total_voyageurs_2021":{
+            "type":"integer",
+            "title":"Total Voyageurs 2021",
+            "description":"",
+            "nullable":"False"
+        },
+        "total_voyageurs_non_voyageurs_2021":{
+            "type":"integer",
+            "title":"Total Voyageurs + Non voyageurs 2021",
+            "description":"",
+            "nullable":"False"
+        },
+        "total_voyageurs_2020":{
+            "type":"integer",
+            "title":"Total Voyageurs 2020",
+            "description":"",
+            "nullable":"False"
+        },
+        "total_voyageurs_non_voyageurs_2020":{
+            "type":"integer",
+            "title":"Total Voyageurs + Non voyageurs 2020",
+            "description":"",
+            "nullable":"False"
+        },
+        "total_voyageurs_2019":{
+            "type":"integer",
+            "title":"Total Voyageurs 2019",
+            "description":"",
+            "nullable":"False"
+        },
+        "total_voyageurs_non_voyageurs_2019":{
+            "type":"integer",
+            "title":"Total Voyageurs + Non voyageurs 2019",
+            "description":"",
+            "nullable":"False"
+        },
+        "total_voyageurs_2018":{
+            "type":"integer",
+            "title":"Total Voyageurs 2018",
+            "description":"",
+            "nullable":"False"
+        },
+        "total_voyageurs_non_voyageurs_2018":{
+            "type":"integer",
+            "title":"Total Voyageurs + Non voyageurs 2018",
+            "description":"",
+            "nullable":"False"
+        },
+        "totalvoyageurs2017":{
+            "type":"integer",
+            "title":"Total Voyageurs 2017",
+            "description":"",
+            "nullable":"False"
+        },
+        "total_voyageurs_non_voyageurs_2017":{
+            "type":"integer",
+            "title":"Total Voyageurs + Non voyageurs 2017",
+            "description":"",
+            "nullable":"False"
+        },
+        "total_voyageurs_2016":{
+            "type":"integer",
+            "title":"Total Voyageurs 2016",
+            "description":"",
+            "nullable":"False"
+        },
+        "total_voyageurs_non_voyageurs_2016":{
+            "type":"integer",
+            "title":"Total Voyageurs + Non voyageurs 2016",
+            "description":"",
+            "nullable":"False"
+        },
+        "total_voyageurs_2015":{
+            "type":"integer",
+            "title":"Total Voyageurs 2015",
+            "description":"",
+            "nullable":"False"
+        },
+        "total_voyageurs_non_voyageurs_2015":{
+            "type":"integer",
+            "title":"Total Voyageurs + Non voyageurs 2015",
+            "description":"",
+            "nullable":"False"
+        }
+    },
+    "gares-de-voyageurs":{
+        "nom":{
+            "type":"string",
+            "title":"Nom",
+            "description":"",
+            "nullable":"False"
+        },
+        "libellecourt":{
+            "type":"string",
+            "title":"Trigramme",
+            "description":"",
+            "nullable":"False"
+        },
+        "segment_drg":{
+            "type":"string",
+            "title":"Segment(s) DRG",
+            "description":"",
+            "nullable":"True"
+        },
+        "position_geographique":{
+            "type":"array",
+            "minItems":2,
+            "maxItems":2,
+            "items":{
+                "type":"number"
+            },
+            "title":"Position géographique",
+            "description":"",
+            "nullable":"False"
+        },
+        "codeinsee":{
+            "type":"string",
+            "title":"Code commune",
+            "description":"",
+            "nullable":"False"
+        },
+        "codes_uic":{
+            "type":"string",
+            "title":"Code(s) UIC",
+            "description":"",
+            "nullable":"False"
+        },
+        "id":{
+            "type":"string",
+            "title":"id",
+            "description":"",
+            "nullable":"False"
+        }
+    },
+    "regularite-mensuelle-tgv-aqst":{
+        "date":{
+            "type":"string",
+            "format":"date",
+            "title":"Date",
+            "description":"",
+            "nullable":"False"
+        },
+        "service":{
+            "type":"string",
+            "title":"Service",
+            "description":"National / international",
+            "nullable":"False"
+        },
+        "gare_depart":{
+            "type":"string",
+            "title":"Gare de départ",
+            "description":"",
+            "nullable":"False"
+        },
+        "gare_arrivee":{
+            "type":"string",
+            "title":"Gare d'arrivée",
+            "description":"",
+            "nullable":"False"
+        },
+        "duree_moyenne":{
+            "type":"integer",
+            "title":"Durée moyenne du trajet",
+            "description":"Durée moyenne prévue du trajet, en min",
+            "unit":"minutes",
+            "nullable":"False"
+        },
+        "nb_train_prevu":{
+            "type":"integer",
+            "title":"Nombre de circulations prévues",
+            "description":"",
+            "nullable":"False"
+        },
+        "nb_annulation":{
+            "type":"integer",
+            "title":"Nombre de trains annulés",
+            "description":"",
+            "nullable":"False"
+        },
+        "commentaire_annulation":{
+            "type":"string",
+            "title":"Commentaire annulations",
+            "description":"Facultatif",
+            "nullable":"True"
+        },
+        "nb_train_depart_retard":{
+            "type":"integer",
+            "title":"Nombre de trains en retard au départ",
+            "description":"",
+            "nullable":"False"
+        },
+        "retard_moyen_depart":{
+            "type":"number",
+            "title":"Retard moyen des trains en retard au départ",
+            "description":"En min",
+            "unit":"minutes",
+            "nullable":"False"
+        },
+        "retard_moyen_tous_trains_depart":{
+            "type":"number",
+            "title":"Retard moyen de tous les trains au départ",
+            "description":"Retard moyen de tous les trains au départ, en min",
+            "unit":"minutes",
+            "nullable":"False"
+        },
+        "commentaire_retards_depart":{
+            "type":"string",
+            "title":"Commentaire retards au départ",
+            "description":"Facultatif",
+            "nullable":"True"
+        },
+        "nb_train_retard_arrivee":{
+            "type":"integer",
+            "title":"Nombre de trains en retard à l'arrivée",
+            "description":"",
+            "nullable":"False"
+        },
+        "retard_moyen_arrivee":{
+            "type":"number",
+            "title":"Retard moyen des trains en retard à l'arrivée",
+            "description":"Retard moyen des trains en retard à l'arrivée, en min",
+            "unit":"minutes",
+            "nullable":"False"
+        },
+        "retard_moyen_tous_trains_arrivee":{
+            "type":"number",
+            "title":"Retard moyen de tous les trains à l'arrivée",
+            "description":"En min",
+            "unit":"minutes",
+            "nullable":"False"
+        },
+        "commentaires_retard_arrivee":{
+            "type":"string",
+            "title":"Commentaire retards à l'arrivée",
+            "description":"Facultatif",
+            "nullable":"True"
+        },
+        "nb_train_retard_sup_15":{
+            "type":"integer",
+            "title":"Nombre trains en retard > 15min",
+            "description":"Nombre de trains en retard supérieur à 15min (si liaison concurrencée par vol)",
+            "nullable":"False"
+        },
+        "retard_moyen_trains_retard_sup15":{
+            "type":"number",
+            "title":"Retard moyen trains en retard > 15 (si liaison concurrencée par vol)",
+            "description":"Retard moyen (en min) des trains en retard supérieur à 15min (si liaison concurrencée par vol)",
+            "unit":"minutes",
+            "nullable":"False"
+        },
+        "nb_train_retard_sup_30":{
+            "type":"integer",
+            "title":"Nombre trains en retard > 30min",
+            "description":"Nombre de trains en retard supérieur à 30 min",
+            "nullable":"False"
+        },
+        "nb_train_retard_sup_60":{
+            "type":"integer",
+            "title":"Nombre trains en retard > 60min",
+            "description":"Nombre de trains en retard supérieur à 60 min",
+            "nullable":"False"
+        },
+        "prct_cause_externe":{
+            "type":"number",
+            "title":"Prct retard pour causes externes",
+            "description":"Pourcentage de trains en retard pour causes externes (météo, obstacles, colis suspects, malveillance, mouvements sociaux, etc.)",
+            "unit":"%",
+            "nullable":"False"
+        },
+        "prct_cause_infra":{
+            "type":"number",
+            "title":"Prct retard pour cause infrastructure",
+            "description":"Pourcentage de trains en retard pour cause infrastructure ferroviaire (maintenance, travaux)",
+            "unit":"%",
+            "nullable":"False"
+        },
+        "prct_cause_gestion_trafic":{
+            "type":"number",
+            "title":"Prct retard pour cause gestion trafic",
+            "description":"Pourcentage de trains en retard pour cause gestion du trafic % trains en retard pour cause de gestion trafic (circulation sur ligne ferroviaire, interactions réseaux)",
+            "unit":"%",
+            "nullable":"False"
+        },
+        "prct_cause_materiel_roulant":{
+            "type":"number",
+            "title":"Prct retard pour cause matériel roulant",
+            "description":"Pourcentage de trains en retard pour cause matériel roulant",
+            "unit":"%",
+            "nullable":"False"
+        },
+        "prct_cause_gestion_gare":{
+            "type":"number",
+            "title":"Prct retard pour cause gestion en gare et réutilisation de matériel",
+            "description":"Pourcentage de trains en retard pour cause de gestion en gare et réutilisation de matériel",
+            "unit":"%",
+            "nullable":"False"
+        },
+        "prct_cause_prise_en_charge_voyageurs":{
+            "type":"number",
+            "title":"Prct retard pour cause prise en compte voyageurs (affluence, gestions PSH, correspondances)",
+            "description":"Pourcentage de trains en retard pour cause de prise en compte voyageurs (affluence, gestions PSH, correspondances)",
+            "unit":"%",
+            "nullable":"False"
+        }
+    },
+    "regularite-mensuelle-intercites":{
+        "date":{
+            "type":"string",
+            "format":"date",
+            "title":"Date",
+            "description":"",
+            "nullable":"False"
+        },
+        "depart":{
+            "type":"string",
+            "title":"Départ",
+            "description":"",
+            "nullable":"False"
+        },
+        "arrivee":{
+            "type":"string",
+            "title":"Arrivée",
+            "description":"",
+            "nullable":"False"
+        },
+        "nombre_de_trains_programmes":{
+            "type":"integer",
+            "title":"Nombre de trains programmés",
+            "description":"",
+            "nullable":"False"
+        },
+        "nombre_de_trains_ayant_circule":{
+            "type":"integer",
+            "title":"Nombre de trains ayant circulé",
+            "description":"",
+            "nullable":"False"
+        },
+        "nombre_de_trains_annules":{
+            "type":"integer",
+            "title":"Nombre de trains annulés",
+            "description":"",
+            "nullable":"False"
+        },
+        "nombre_de_trains_en_retard_a_l_arrivee":{
+            "type":"integer",
+            "title":"Nombre de trains en retard à l'arrivée",
+            "description":"",
+            "nullable":"False"
+        },
+        "taux_de_regularite":{
+            "type":"number",
+            "title":"Taux de régularité",
+            "description":"",
+            "unit":"%",
+            "nullable":"False"
+        },
+        "nombre_de_trains_a_l_heure_pour_un_train_en_retard_a_l_arrivee":{
+            "type":"number",
+            "title":"Nombre de trains à l'heure pour un train en retard à l'arrivée",
+            "description":"",
+            "nullable":"False"
+        }
+    },
+    "regularite-mensuelle-ter":{
+        "date":{
+            "type":"string",
+            "format":"date",
+            "title":"Date",
+            "description":"",
+            "nullable":"False"
+        },
+        "region":{
+            "type":"string",
+            "title":"Région",
+            "description":"",
+            "nullable":"False"
+        },
+        "nombre_de_trains_programmes":{
+            "type":"integer",
+            "title":"Nombre de trains programmés",
+            "description":"",
+            "nullable":"False"
+        },
+        "nombre_de_trains_ayant_circule":{
+            "type":"integer",
+            "title":"Nombre de trains ayant circulé",
+            "description":"",
+            "nullable":"False"
+        },
+        "nombre_de_trains_annules":{
+            "type":"integer",
+            "title":"Nombre de trains annulés",
+            "description":"",
+            "nullable":"False"
+        },
+        "nombre_de_trains_en_retard_a_l_arrivee":{
+            "type":"integer",
+            "title":"Nombre de trains en retard à l'arrivée",
+            "description":"",
+            "nullable":"False"
+        },
+        "taux_de_regularite":{
+            "type":"number",
+            "title":"Taux de régularité",
+            "description":"",
+            "unit":"%",
+            "nullable":"False"
+        },
+        "nombre_de_trains_a_l_heure_pour_un_train_en_retard_a_l_arrivee":{
+            "type":"number",
+            "title":"Nombre de trains à l'heure pour un train en retard à l'arrivée",
+            "description":"",
+            "nullable":"False"
+        },
+        "commentaires":{
+            "type":"string",
+            "title":"Commentaires",
+            "description":"",
+            "nullable":"True"
+        }
+    }
+}
+
+

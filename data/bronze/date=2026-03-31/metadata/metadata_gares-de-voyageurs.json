@@ -1,0 +1,16 @@
+{
+  "source": "ressources.data.sncf.com",
+  "file_name": "gares-de-voyageurs.parquet",
+  "ingestion_date": "2026-03-31",
+  "rows": 2782,
+  "columns": 7,
+  "schema": {
+    "nom": "String",
+    "libellecourt": "String",
+    "segment_drg": "String",
+    "position_geographique": "Binary",
+    "codeinsee": "String",
+    "codes_uic": "String",
+    "id": "String"
+  }
+}

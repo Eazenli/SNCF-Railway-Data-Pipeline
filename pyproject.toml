@@ -1,0 +1,23 @@
+[tool.poetry]
+name = "sncf-data-pipeline"
+version = "0.1.0"
+description = ""
+authors = ["Eazenli <yizhenli233@gmail.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.13"
+polars = "^1.39.3"
+pyspark = "^4.1.1"
+sqlalchemy = "^2.0.48"
+streamlit = "^1.55.0"
+
+
+
+[tool.poetry.group.dev.dependencies]
+jupyter = "^1.1.1"
+ipykernel = "^7.2.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

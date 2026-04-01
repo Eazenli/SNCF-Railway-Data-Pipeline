@@ -1,0 +1,18 @@
+{
+  "source": "ressources.data.sncf.com",
+  "file_name": "regularite-mensuelle-intercites.parquet",
+  "ingestion_date": "2026-03-31",
+  "rows": 5609,
+  "columns": 9,
+  "schema": {
+    "date": "Date",
+    "depart": "String",
+    "arrivee": "String",
+    "nombre_de_trains_programmes": "Int64",
+    "nombre_de_trains_ayant_circule": "Int64",
+    "nombre_de_trains_annules": "Int64",
+    "nombre_de_trains_en_retard_a_l_arrivee": "Int64",
+    "taux_de_regularite": "Float64",
+    "nombre_de_trains_a_l_heure_pour_un_train_en_retard_a_l_arrivee": "Float64"
+  }
+}
