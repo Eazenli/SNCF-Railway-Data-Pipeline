@@ -1,0 +1,14 @@
+{
+  "source": "ressources.data.sncf.com",
+  "file_name": "silver_frequentation-gares.parquet",
+  "ingestion_date": "2026-03-31",
+  "rows": 30210,
+  "columns": 5,
+  "schema": {
+    "nom_gare": "String",
+    "code_uic": "String",
+    "code_postal": "String",
+    "annee": "Date",
+    "total_frequentation": "Int64"
+  }
+}

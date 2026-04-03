@@ -2,7 +2,7 @@ import polars as pl
 from pathlib import Path
 import json
 
-from utils.read_files import get_all_files_path, read_all_parquets
+from ingestion.read_files import get_all_files_path, read_all_parquets
 
 
 def map_json_polars_type(schema_json: dict) -> pl.DataType:

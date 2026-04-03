@@ -6,7 +6,7 @@ from shapely import wkb
 # dfs = read_all_parquets("bronze", "2026-03-31")
 
 
-def transform_data(dfs: dict[str, pl.DataFrame]) -> dict[str, pl.DataFrame]:
+def transform_silver(dfs: dict[str, pl.DataFrame]) -> dict[str, pl.DataFrame]:
     transformed_dfs = {}
 
     for file_name, df in dfs.items():

@@ -1,12 +1,10 @@
 import polars as pl
 import json
-from datetime import datetime
-from utils.read_files import get_all_files_path
+from .read_files import get_all_files_path
 
 
-def create_and_load_metadata(phase: str, date: datetime) -> list[dict]:
+def generate_metadata(phase: str, date_str: str) -> list[dict]:
 
-    date_str = date.strftime("%Y-%m-%d")
     files_path = get_all_files_path(phase, date_str)
 
     for file_path in files_path:
@@ -32,11 +30,12 @@ def create_and_load_metadata(phase: str, date: datetime) -> list[dict]:
             if metadata:
                 json.dump(metadata, f, indent=2)
 
-        print(f"metadata for file {file_path.name} generated.")
+        print(
+            f"metadata for file {file_path.name} in phase {phase} is generated.")
 
 
 if __name__ == "__main__":
-    create_and_load_metadata(
+    generate_metadata(
         phase="bronze",
-        date=datetime.now()
+        date="2026-03-31"
     )
