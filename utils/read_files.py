@@ -9,13 +9,13 @@ def get_all_files_path(phase: str, date_str: str) -> list:
     base_dir = Path("data") / phase / f"date={date_str}"
 
     if not base_dir.exists():
-        raise FileNotFoundError(f"Dossier introuvable : {base_dir}")
+        raise FileNotFoundError(f"No file found in: {base_dir}")
 
     parquet_files_path = list(base_dir.glob("*.parquet"))
 
     if not parquet_files_path:
         raise FileNotFoundError(
-            f"Aucun fichier parquet trouvé dans : {base_dir}")
+            f"No file found in : {base_dir}")
     return parquet_files_path
 
 
