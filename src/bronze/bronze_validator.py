@@ -57,8 +57,9 @@ class Validator:
             df_columns = df.columns
             expected_columns = dataset_schema.keys()
 
-            columns_missed = expected_columns - df_columns
-            columns_extra = df_columns - expected_columns
+            columns_missed = [
+                col for col in expected_columns not in df_columns]
+            columns_extra = [col for col in df_columns not in expected_columns]
 
             if columns_missed:
                 errors.append(
@@ -122,7 +123,6 @@ class Validator:
                         errors.append(
                             f"Null values in {file_name} - column '{col_name}': {null_count}"
                         )
-
         if not errors:
             print("No null values present in dataset.")
         else:

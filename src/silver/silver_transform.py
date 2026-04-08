@@ -13,7 +13,6 @@ def transform_silver(dfs: dict[str, pl.DataFrame]) -> dict[str, pl.DataFrame]:
         df = df.rename(lambda col: col.replace(" ", ""))
 
         if file_name == "frequentation-gares":
-            df = dfs[file_name]
             cols = [
                 "nom_gare",
                 "code_uic_complet",
@@ -66,9 +65,7 @@ def transform_silver(dfs: dict[str, pl.DataFrame]) -> dict[str, pl.DataFrame]:
                 ).with_columns(
                     pl.col("nom_gare").str.to_titlecase(),
                     pl.col("position_geographique").map_elements(
-                        lambda i: [
-                            wkb.loads(i).y, wkb.loads(i).x
-                        ] if i is not None else None,
+                        lambda i: f"{(p := wkb.load(i)).y, {p.x}}" if i is not None else None,
                         return_dtype=pl.List(pl.Float64)
                     ).alias("position_geographique")
                 )

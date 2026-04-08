@@ -6,7 +6,8 @@ def get_all_files_path(phase: str, date_str: str) -> list:
     """
     read files local path
     """
-    base_dir = Path("data") / phase / f"date={date_str}"
+    BASE_DIR = Path(__file__).resolve().parent
+    base_dir = BASE_DIR / "data" / phase / f"date={date_str}"
 
     if not base_dir.exists():
         raise FileNotFoundError(f"No file found in: {base_dir}")
