@@ -27,7 +27,11 @@ def write_parquet_file(
                 print(f"Skipping existing file: {file_path}...")
                 continue
             if if_exists == "overwrite":
+                df.write_parquet(file_path)
                 print(f"Overwriting existing file: {file_path}")
+                print("-"*50)
+
         else:
             df.write_parquet(file_path)
-        print(f"file {file_name} is written in {file_path}.")
+            print(f"file {file_name} is written in {file_path}.")
+            print("-"*50)

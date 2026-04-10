@@ -54,12 +54,13 @@ class Validator:
                 errors.append(f"No schema found for {file_name}")
                 continue
 
-            df_columns = df.columns
-            expected_columns = dataset_schema.keys()
+            df_columns = set(df.columns)
+            expected_columns = set(dataset_schema.keys())
 
             columns_missed = [
-                col for col in expected_columns not in df_columns]
-            columns_extra = [col for col in df_columns not in expected_columns]
+                col for col in expected_columns if col not in df_columns]
+            columns_extra = [
+                col for col in df_columns if col not in expected_columns]
 
             if columns_missed:
                 errors.append(
@@ -85,12 +86,6 @@ class Validator:
                         errors.append(
                             f"Wrong type for {col_name} in {file_name}: expected {expected_type}, got {actual_type}"
                         )
-
-        if not errors:
-            print("No errors for columns and types.")
-        else:
-            for err in errors:
-                print(err)
 
         return errors
 
@@ -123,12 +118,6 @@ class Validator:
                         errors.append(
                             f"Null values in {file_name} - column '{col_name}': {null_count}"
                         )
-        if not errors:
-            print("No null values present in dataset.")
-        else:
-            for err in errors:
-                print(err)
-
         return errors
 
 

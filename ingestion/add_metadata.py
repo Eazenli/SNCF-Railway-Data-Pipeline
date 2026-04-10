@@ -46,6 +46,7 @@ def generate_metadata(phase: str, date_str: str, if_exists: str = "fail"):
 
         print(
             f"metadata for file {file_path.name} in phase {phase} is generated.")
+        print("-"*50)
 
 
 if __name__ == "__main__":
