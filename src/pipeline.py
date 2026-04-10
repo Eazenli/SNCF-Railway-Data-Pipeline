@@ -9,7 +9,7 @@ from src.silver.silver_join import build_silver_joined_tables
 from src.gold.gold_transform import transform_gold
 
 
-def run_pipeline(date_str: str, if_exisits: str) -> None:
+def run_pipeline(date_str: str, if_exists: str) -> None:
 
     dfs_bronze = read_all_parquets("bronze", date_str=date_str)
     validator = Validator(phase="bronze", date_str=date_str)
@@ -24,8 +24,7 @@ def run_pipeline(date_str: str, if_exisits: str) -> None:
         print("No null values present in dataset.")
     else:
         print("Warning: Null values detected:\n" + "\n".join(null_errors))
-
-    generate_metadata(phase="bronze", date_str=date_str, if_exists=if_exisits)
+    generate_metadata(phase="bronze", date_str=date_str, if_exists=if_exists)
 
     dfs_silver = transform_silver(dfs=dfs_bronze)
     dfs_silver = build_silver_joined_tables(dfs=dfs_silver)
@@ -33,15 +32,15 @@ def run_pipeline(date_str: str, if_exisits: str) -> None:
         dfs=dfs_silver,
         phase="silver",
         date_str=date_str,
-        if_exists=if_exisits)
-    generate_metadata(phase="silver", date_str=date_str, if_exists=if_exisits)
+        if_exists=if_exists)
+    generate_metadata(phase="silver", date_str=date_str, if_exists=if_exists)
 
     dfs_gold = transform_gold(dfs=dfs_silver)
     write_parquet_file(
         dfs=dfs_gold,
         phase="gold",
-        date_str=date_str, if_exists=if_exisits)
-    generate_metadata(phase="gold", date_str=date_str, if_exists=if_exisits)
+        date_str=date_str, if_exists=if_exists)
+    generate_metadata(phase="gold", date_str=date_str, if_exists=if_exists)
 
 
 if __name__ == "__main__":
@@ -54,4 +53,4 @@ if __name__ == "__main__":
                         help="Behavoir if output already exists")
     args = parser.parse_args()
 
-    run_pipeline(date_str=args.date, if_exisits=args.if_exists)
+    run_pipeline(date_str=args.date, if_exists=args.if_exists)

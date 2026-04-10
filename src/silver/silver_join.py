@@ -15,7 +15,7 @@ def build_silver_joined_tables(dfs: dict[str, pl.DataFrame]) -> dict[str, pl.Dat
             "nom_gare")
     ).drop("nom_gare_right")
 
-    dfs_joined["gares_freq_joined"] = df_gares_freq_joined
+    dfs_joined["gares-freq-joined"] = df_gares_freq_joined
 
     # --- Concat TVG and Intercités train data ---
     df_intercites = dfs["regularite-mensuelle-intercites"]
@@ -24,6 +24,6 @@ def build_silver_joined_tables(dfs: dict[str, pl.DataFrame]) -> dict[str, pl.Dat
     df_tgv_intercites_joined = pl.concat(
         [df_tgv, df_intercites], how="diagonal")
 
-    dfs_joined["regularite_mensuelle_tgv_intercites_joined"] = df_tgv_intercites_joined
+    dfs_joined["regularite-mensuelle-tgv-intercites-joined"] = df_tgv_intercites_joined
 
     return dfs_joined

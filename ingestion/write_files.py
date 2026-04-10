@@ -30,7 +30,6 @@ def write_parquet_file(
                 df.write_parquet(file_path)
                 print(f"Overwriting existing file: {file_path}")
                 print("-"*50)
-
         else:
             df.write_parquet(file_path)
             print(f"file {file_name} is written in {file_path}.")
