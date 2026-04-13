@@ -60,7 +60,7 @@ def write_parquet_file(
             key = f"{prefix}/{phase}_{file_name}.parquet"
             exists = False
             try:
-                client.head_object(Bukect=bucket, Key=key)
+                client.head_object(Bucket=bucket, Key=key)
                 exists = True
             except Exception:
                 exists = False
