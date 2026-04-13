@@ -1,8 +1,6 @@
 import polars as pl
-from pathlib import Path
 import json
-
-from ingestion.read_files import get_all_files_path, read_all_parquets
+from pathlib import Path
 
 
 def map_json_polars_type(schema_json: dict) -> pl.DataType:
@@ -27,28 +25,31 @@ def map_json_polars_type(schema_json: dict) -> pl.DataType:
     return json_to_pl_format[type_json]
 
 
+def load_source_schema() -> dict:
+    schema_path = Path(__file__).resolve().parent / "source_schema.json"
+
+    if not schema_path.exists():
+        raise FileNotFoundError(
+            f"Schema file in JSON not found: {schema_path}")
+    with open(schema_path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
 class Validator:
 
-    def __init__(self, phase: str, date_str: str):
-        self.phase = phase
+    def __init__(
+            self,
+            dfs: dict[str, pl.DataFrame],
+            date_str: str):
+        self.dfs = dfs
+        self.schema_all = load_source_schema()
         self.date_str = date_str
-
-        base_dir = Path(__file__).resolve().parent
-        source_schema_path = base_dir / "source_schema.json"
-
-        with open(source_schema_path, "r", encoding="utf-8") as f:
-            self.schema_all = json.load(f)
-
-        self.files_path = get_all_files_path(self.phase, self.date_str)
-        self.dfs = read_all_parquets(self.phase, self.date_str)
 
     def check_columns_and_schema(self) -> list[str]:
         errors = []
 
-        for file_path in self.files_path:
-            file_name = file_path.stem
+        for file_name, df in self.dfs.items():
             dataset_schema = self.schema_all.get(file_name)
-            df = self.dfs[file_name]
 
             if dataset_schema is None:
                 errors.append(f"No schema found for {file_name}")
@@ -90,15 +91,10 @@ class Validator:
         return errors
 
     def check_null_values(self) -> list[str]:
-        """
-        Check the null values present in non-null columns 
-        """
         errors = []
 
-        for file_path in self.files_path:
-            file_name = file_path.stem
+        for file_name, df in self.dfs.items():
             dataset_schema = self.schema_all.get(file_name)
-            df = self.dfs[file_name]
 
             if dataset_schema is None:
                 errors.append(f"No schema found for {file_name}")
@@ -118,10 +114,5 @@ class Validator:
                         errors.append(
                             f"Null values in {file_name} - column '{col_name}': {null_count}"
                         )
+
         return errors
-
-
-if __name__ == "__main__":
-    validator = Validator("bronze", "2026-03-31")
-    validator.check_columns_and_schema()
-    validator.check_null_values()

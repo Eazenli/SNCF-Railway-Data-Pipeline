@@ -1,12 +1,14 @@
 import polars as pl
 from pathlib import Path
+from io import BytesIO
+import boto3
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-def get_all_files_path(phase: str, date_str: str) -> list:
+def get_all_files_path_local(phase: str, date_str: str) -> list:
     """
-    read files local path
+    read files' local path
     """
     base_dir = BASE_DIR / "data" / phase / f"date={date_str}"
 
@@ -21,20 +23,46 @@ def get_all_files_path(phase: str, date_str: str) -> list:
     return parquet_files_path
 
 
-def read_all_parquets(phase: str, date_str: str) -> dict[str, pl.DataFrame]:
+def read_all_parquets(
+        phase: str,
+        date_str: str,
+        storage: str = "local",
+        bucket: str | None = None) -> dict[str, pl.DataFrame]:
     """
     Read Parquet files with Polars and regroup them into a dictionary.
     """
-
     dataframes = {}
-    all_files_path = get_all_files_path(phase, date_str)
 
-    for file_path in all_files_path:
-        df = pl.read_parquet(file_path)
-        dataframes[file_path.stem] = df
+    if storage == "local":
+        all_files_path = get_all_files_path_local(phase, date_str)
 
-    return dataframes
+        for file_path in all_files_path:
+            df = pl.read_parquet(file_path)
+            dataframes[file_path.stem] = df
+        return dataframes
 
+    if storage == "s3":
+        if bucket is None:
+            raise ValueError("Bucket must be provided when storage is S3")
 
-if __name__ == "__main__":
-    print(BASE_DIR)
+        client = boto3.client("s3")
+        prefix = f"{phase}/date={date_str}"
+
+        r = client.list_objects_v2(Bucket=bucket, Prefix=prefix)
+        contents = r.get("Contents", [])
+
+        parquet_keys = [obj["Key"]
+                        for obj in contents if obj["Key"].endswith(".parquet")]
+
+        if not parquet_keys:
+            raise FileNotFoundError(
+                f"No parquet file found in s3//{bucket}/{prefix}")
+
+        for key in parquet_keys:
+            object = client.get_object(Bucket=bucket, Key=key)
+            file = object["Body"].read()
+            df = pl.read_parquet(BytesIO(file))
+            dataframes[Path(key).stem] = df
+
+        return dataframes
+    raise ValueError("Storage must be either 'local' or 's3'")
