@@ -7,6 +7,7 @@ from src.bronze.bronze_validator import Validator
 from src.silver.silver_transform import transform_silver
 from src.silver.silver_join import build_silver_joined_tables
 from src.gold.gold_transform import transform_gold
+from src.gold.gold_to_sql import write_to_sql
 
 
 def run_pipeline(
@@ -69,6 +70,8 @@ def run_pipeline(
         if_exists=if_exists,
         storage=storage,
         bucket=bucket)
+    # --- Transform .parquet file into CSV then import into database ---
+    write_to_sql(dfs=dfs_gold)
 
 
 if __name__ == "__main__":

@@ -12,6 +12,7 @@ sqlalchemy = "^2.0.48"
 streamlit = "^1.55.0"
 shapely = "^2.1.2"
 boto3 = "^1.42.87"
+psycopg2-binary = "^2.9.11"
 
 
 
