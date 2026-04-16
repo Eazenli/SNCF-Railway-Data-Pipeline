@@ -6,11 +6,10 @@ This project implements an end-to-end data engineering pipeline for the French r
 
 The pipeline follows a **Bronze / Silver / Gold Architecture** and is designed to be:
 
+* Efficient for data porcessing workflows by using chaining of methods of Polars 
 * Simple and reproducible locally
 * Portable to AWS (S3 + RDS)
-* Orchestrated without heavy tools (no Airflow, no Glue)
-
-Unlike many data pipelines, this project deliberately avoids PySpark and Glue, and instead focuses on a **lightweight, Python-first approach using Polars**.
+* Orchestrated without heavy tools, only Python script + Makefile
 
 ---
 
@@ -25,7 +24,6 @@ The pipeline is structured into 3 layers:
 * No transformation applied
 * Data validation (schema, types, null checks)
 * Storage:
-
   * Local filesystem (`data/bronze/`)
   * OR S3 bucket
   ```python
@@ -210,7 +208,9 @@ The following examples illustrate how the Gold layer can be queried using SQL af
 All queries were executed using DBeaver connected to the database.
 
 ![TER regularity rate query](images/image.png)
+
 ![Frequentation query](images/image-1.png)
+
 ![TGV international regularity rate query](images/image-2.png)
 
 ---
@@ -233,5 +233,3 @@ It emphasizes:
 * Maintainable Python code
 * Practical orchestration
 * Cloud portability
-
----
