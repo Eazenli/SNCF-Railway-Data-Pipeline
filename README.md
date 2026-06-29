@@ -17,7 +17,7 @@ The pipeline follows a **Bronze / Silver / Gold Architecture** and is designed t
 
 The pipeline is structured into 3 layers:
 
-### 🥉 Bronze — Raw Data
+### Bronze — Raw Data
 
 * Source: SNCF open data (in format Parquet)
 * Stored as-is
@@ -35,7 +35,7 @@ The pipeline is structured into 3 layers:
 
 ---
 
-### 🥈 Silver — Cleaned Data
+### Silver — Cleaned Data
 
 * Type normalization
 * Column selection and cleaning
@@ -43,7 +43,7 @@ The pipeline is structured into 3 layers:
 
 ---
 
-### 🥇 Gold — Business Data
+### Gold — Business Data
 
 * Time dimensions and performance metrics added 
 * Aggregated datasets ready for analysis
@@ -217,7 +217,7 @@ All queries were executed using DBeaver connected to the database.
 
 ## Possible Improvements
 
-* Add incremental processing
+* Add incremental processing 
 * Add dashboard (Streamlit)
 * Add CI/CD pipeline
 
